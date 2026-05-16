@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}NyondoStock{% endblock %}</title>
+    <style>
+      /* Industrial Modern Palette */
+      :root {
+        --primary-bg: #2e2e2e; /* Charcoal */
+        --accent: #007bff; /* Electric Blue */
+        --secondary: #c0c0c0; /* Silver */
+        --highlight: #ff6f00; /* Bright Orange */
+        --text-light: #ffffff; /* White */
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: var(--primary-bg);
+        color: var(--text-light);
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+      }
+
+      header {
+        background: var(--secondary);
+        color: var(--primary-bg);
+        padding: 1rem;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .container {
+        display: flex;
+        flex: 1;
+      }
+
+      aside {
+        width: 220px;
+        background: #013220;
+        padding: 1rem;
+        position: sticky;
+        top: 40px; /* height of header */
+        height: calc(100vh - 60px - 40px); /* minus header & footer */
+      }
+
+      aside a {
+        display: block;
+        color: var(--text-light);
+        text-decoration: none;
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-radius: 4px;
+      }
+
+      aside a:hover {
+        background: var(--accent);
+      }
+
+      main {
+        flex: 1;
+        padding: 1rem;
+        background: #FDFBF7;
+        color:black;
+      }
+
+      footer {
+        background: var(--secondary);
+        color: var(--primary-bg);
+        text-align: center;
+        padding: 0.5rem;
+        position: sticky;
+        bottom: 0;
+      }
+
+      .btn {
+        background: var(--accent);
+        color: var(--text-light);
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .btn-danger {
+        background: var(--highlight);
+      }
+    </style>
+  </head>
+  <body>
+    {% comment %} <header>
+      <h1>NYONDO General Hardware LTD</h1>
+    </header> {% endcomment %}
+
+    <div class="container">
+      <aside>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'stock_list' %}">Stock</a>
+    <a href="{% url 'supplier_list' %}">Suppliers</a>
+    <a href="{% url 'sales_list' %}">Sales</a>
+
+    <!-- Credit Scheme Section -->
+    <h4 style="margin-top:15px; color: var(--accent);">Credit Scheme</h4>
+    <a href="{% url 'members_list' %}">Members</a>
+    <a href="{% url 'register_member' %}">Register Member</a>
+    <a href="{% url 'record_deposit' %}">Record Deposit</a>
+    <a href="{% url 'record_pickup' %}">Record Pickup</a>
+
+    <!-- Records -->
+    {% comment %} <h4 style="margin-top:15px; color: var(--accent);">Records</h4>
+    <a href="{% url 'receipts_list' %}">Receipts</a>
+    <a href="{% url 'reports_dashboard' %}">Reports</a> {% endcomment %}
+
+    <!-- Admin -->
+    {% comment %} <h4 style="margin-top:15px; color: var(--accent);">Admin</h4>
+    <a href="{% url 'user_management' %}">User Management</a>
+    <a href="{% url 'logout' %}">Sign Out</a> {% endcomment %}
+  </nav>
+</aside>
+
+        
+
+      <main>
+        {% block content %}
+        <!-- Child templates inject content here -->
+        {% endblock %}
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 NYONDO Hardware</p>
+    </footer>
+  </body>
+</html>

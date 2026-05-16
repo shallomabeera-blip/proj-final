@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - NYONDO ERP</title>
+
+    <style>
+        body.login-body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #013220, #025928);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #013220;
+            font-size: 24px;
+        }
+
+        .login-card label {
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .login-card input:focus {
+            outline: none;
+            border-color: #013220;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #013220;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-card button:hover {
+            background: #025928;
+        }
+
+        .messages {
+            margin-top: 15px;
+            text-align: center;
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body class="login-body">
+    <div class="login-card">
+        <h2>NYONDO GENERAL HARDWARE</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

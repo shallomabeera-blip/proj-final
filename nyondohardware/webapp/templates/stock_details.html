@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Detail{% endblock %}
+
+{% block content %}
+<h2>Stock Item Details</h2>
+
+<div class="card">
+    <h3>{{ item.item_type.name }} - {{ item.specification }}</h3>
+    <p><strong>Unit Cost:</strong> {{ item.unit_cost }} UGX</p>
+    <p><strong>Selling Price:</strong> {{ item.selling_price }} UGX</p>
+    <p><strong>Quantity in Stock:</strong> {{ item.quantity }}</p>
+    <p><strong>Reorder Level:</strong> {{ item.reorder_level }}</p>
+    <p><strong>Status:</strong> {{ item.status }}</p>
+    <p><strong>Added On:</strong> {{ item.created_at|date:"M d, Y H:i" }}</p>
+</div>
+
+<a href="{% url 'stock_edit' item.id %}" class="btn">Edit</a>
+<a href="{% url 'stock_delete' item.id %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'stock_list' %}" class="btn">Back to List</a>
+
+<style>
+    .card {
+        background: var(--secondary);
+        color: var(--primary-bg);
+        padding: 1rem;
+        border-radius: 6px;
+        margin-top: 1rem;
+    }
+</style>
+{% endblock %}

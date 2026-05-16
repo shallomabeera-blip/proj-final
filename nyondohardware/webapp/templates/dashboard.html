@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+    <div class="card">
+        <h3>Stock</h3>
+        <p>Manage inventory levels and register new items.</p>
+        <a href="{% url 'stock_list' %}" class="btn">Go to Stock</a>
+    </div>
+
+         <div class="card"> 
+            <h3>Sales</h3>
+            <p>Record customer sales and issue receipts.</p>
+            <a href="{% url 'sales_list' %}" class="btn">Go to Sales</a>
+        </div> 
+
+        {% comment %} <div class="card">
+            <h3>Supplier Credit</h3>
+            <p>Track supplier credits and payments.</p>
+            <a href="{% url 'credit_list' %}" class="btn">Go to Credit</a>
+        </div> {% endcomment %}
+
+        <div class="card">
+            <h3>Deposit Scheme</h3>
+            <p>Manage salary earner deposits and balances.</p>
+            <a href="{% url 'members_list' %}" class="btn">Go to Deposits</a>
+        </div>
+    </div> 
+
+<style>
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .card {
+        background: var(--secondary);
+        color: var(--primary-bg);
+        padding: 1rem;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .card h3 {
+        margin-top: 0;
+        color: #013220;
+    }
+
+    .card p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        color: #013220;
+    }
+
+    .card .btn {
+        background: #013220;
+        color: #fff;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+    }
+
+    .card .btn:hover {
+        background: var(--highlight);
+    }
+</style>
+{% endblock %}

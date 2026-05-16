@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Form{% endblock %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Edit Stock{% else %}Add New Stock{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+    <a href="{% url 'stock_list' %}" class="btn btn-danger">Cancel</a>
+</form>
+
+<style>
+    form {
+        background: var(--secondary);
+        color: var(--primary-bg);
+        padding: 1rem;
+        border-radius: 6px;
+        margin-top: 1rem;
+    }
+    form button {
+        margin-top: 1rem;
+    }
+</style>
+{% endblock %}

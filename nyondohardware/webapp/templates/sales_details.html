@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Sale Details{% endblock %}
+
+{% block content %}
+<h2>Sale Details</h2>
+
+<div class="card">
+    <p><strong>Item:</strong> {{ sale.item.name }}</p>
+    <p><strong>Quantity:</strong> {{ sale.quantity }}</p>
+    <p><strong>Total Price:</strong> {{ sale.total_price }} UGX</p>
+    <p><strong>Profit:</strong> {{ sale.profit }} UGX</p>
+    <p><strong>Customer:</strong> {{ sale.customer_name }}</p>
+    <p><strong>Sale Type:</strong> {{ sale.get_sale_type_display }}</p>
+    <p><strong>Date:</strong> {{ sale.date_sold|date:"M d, Y H:i" }}</p>
+</div>
+
+<a href="{% url 'sales_list' %}" class="btn btn-view">⬅ Back to Sales</a>
+
+<style>
+.card { background: #f8f9fa; padding: 16px; border-radius: 6px; margin-bottom: 20px; }
+</style>
+{% endblock %}

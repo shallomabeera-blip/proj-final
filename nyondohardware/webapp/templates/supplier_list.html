@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Suppliers{% endblock %}
+
+{% block content %}
+<h2>Suppliers</h2>
+
+<a href="{% url 'supplier_add' %}" class="btn btn-add">+ Add New Supplier</a>
+
+<ul class="supplier-list">
+    {% for supplier in suppliers %}
+    <li>
+        <strong>{{ supplier.name }}</strong>
+        <span class="actions">
+            <a href="{% url 'supplier_detail' supplier.id %}" class="btn btn-view"> View</a>
+            <a href="{% url 'supplier_edit' supplier.id %}" class="btn btn-edit"> Edit</a>
+            <a href="{% url 'supplier_delete' supplier.id %}" class="btn btn-delete"> Delete</a>
+        </span>
+    </li>
+    {% empty %}
+    <li>No suppliers registered.</li>
+    {% endfor %}
+</ul>
+
+<style>
+/* Supplier list styling */
+.supplier-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.supplier-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.supplier-list li:hover {
+    background: #e9ecef;
+}
+
+/* Supplier name */
+.supplier-list strong {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Action buttons container */
+.actions {
+    display: flex;
+    gap: 8px; /* spacing between buttons */
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.2s ease;
+}
+
+.btn-view {
+    background-color: #6c757d; /* grey */
+    color:black;
+}
+
+.btn-edit {
+    background-color: #007bff; /* blue */
+    color: white;
+}
+
+.btn-delete {
+    background-color: #dc3545; /* red */
+  .btn-delete {
+    background-color: #dc3545; /* red */
+    /* color: white; */
+}
+}
+
+.btn-add {
+    display: inline-block;
+    margin-bottom: 12px;
+    background-color: #28a745; /* green */
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+</style>
+{% endblock %}

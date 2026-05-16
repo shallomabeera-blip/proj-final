@@ -1,0 +1,107 @@
+{% extends 'base.html' %} 
+{% block content %}
+<style>
+  .member-card {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f9f9f9;
+  }
+  .member-card h3 {
+    margin: 0 0 8px 0;
+    color: #013220;
+  }
+  .member-info {
+    margin: 4px 0;
+    color: black;
+  }
+  .progress {
+    background: #eee;
+    border-radius: 4px;
+    height: 20px;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 4px;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
+  }
+  .bg-success {
+    background: #28a745;
+  }
+  .bg-warning {
+    background: #013220;
+    color: white;
+  }
+  .bg-danger {
+    background: #dc3545;
+  }
+  .actions {
+    margin-top: 10px;
+  }
+  .btn {
+    padding: 5px 12px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .btn-primary {
+    background: #013220;
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #6c757d;
+    color: #fff;
+  }
+  .btn-danger {
+    background: #dc3545;
+    color: #fff;
+  }
+</style>
+
+<h2>Scheme Members</h2>
+
+{% for member in members %}
+<div class="member-card">
+  <h3>{{ member.name }}</h3>
+  <p class="member-info">
+    <strong>NIN:</strong> {{ member.nin }} | {{ member.phone }}
+  </p>
+  <p class="member-info">
+    <strong>{{ member.employer }}</strong> — saving for {{
+    member.pickups.last.item }}
+  </p>
+  <p class="member-info">
+    <strong>Deposited:</strong> {{ member.total_deposits }} UGX
+  </p>
+  <p class="member-info">
+    <strong>Target:</strong> {{ member.total_pickups }} UGX
+  </p>
+
+  <div class="progress">
+   <div
+  class="progress-bar {% if member.progress >= 80 %}bg-success{% elif member.progress >= 40 %}bg-warning{% else %}bg-danger{% endif %}"
+  
+>
+  {{ member.progress }}%
+</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a href="{% url 'member_detail' member.id %}" class="btn btn-primary"
+      >View</a
+    >
+    <!-- <a href="{% url 'register_member' %}" class="btn btn-secondary">Edit</a>
+    <a href="#" class="btn btn-danger">Delete</a> -->
+  </div>
+</div>
+{% empty %}
+<p style="color: #888">No members enrolled yet.</p>
+{% endfor %} {% endblock %}

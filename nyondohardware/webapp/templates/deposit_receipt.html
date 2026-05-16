@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block content %}
+<style>
+  .receipt {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 20px;
+    margin-top: 20px;
+    background: #f9f9f9;
+    width: 400px;
+  }
+  .receipt h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #0a1f44;
+  }
+  .receipt p {
+    margin: 5px 0;
+    color: #0a1f44;
+  }
+  .receipt-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #555;
+  }
+</style>
+
+<div class="receipt">
+  <h3>Deposit Receipt</h3>
+  <p><strong>Member:</strong> {{ deposit.member.name }}</p>
+  <p><strong>NIN:</strong> {{ deposit.member.nin }}</p>
+  <p><strong>Phone:</strong> {{ deposit.member.phone }}</p>
+  <p><strong>Amount Deposited:</strong> {{ deposit.amount }} UGX</p>
+  <p><strong>Date:</strong> {{ deposit.date|date:"Y-m-d H:i" }}</p>
+
+  <div class="receipt-footer">
+    <p>NYONDO General Hardware LTD</p>
+    <p>Thank you for your deposit</p>
+  </div>
+</div>
+{% endblock %}

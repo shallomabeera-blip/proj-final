@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock List{% endblock %}
+
+{% block content %}
+<h2>Stock Inventory</h2>
+
+<a href="{% url 'stock_add' %}" class="btn btn-add">+ Add New Stock</a>
+
+<table class="stock-table">
+    <thead>
+        <tr>
+            <th>Item Type</th>
+            <th>Item Name</th>
+            <th>Specification</th>
+            <th>Batch No.</th>
+            <th>Unit Cost (UGX)</th>
+            <th>Selling Price (UGX)</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Date Added</th>
+            {% comment %} <th>Last Updated</th> {% endcomment %}
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in stock %}
+        <tr>
+            <td>{{ item.item_type.name }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.specification }}</td>
+            <td>{{ item.batch_number }}</td>
+            <td>{{ item.unit_cost }}</td>
+            <td>{{ item.selling_price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>
+                {% if item.quantity <= item.reorder_level %}
+                    <span class="status low">Low Stock</span>
+                {% else %}
+                    <span class="status ok">Available</span>
+                {% endif %}
+            </td>
+            <td>{{ item.created_at|date:"M d, Y" }}</td>
+            {% comment %} <td>{{ item.updated_at|date:"M d, Y H:i" }}</td> {% endcomment %}
+            <td class="actions">
+                <a href="{% url 'stock_detail' item.id %}" class="btn btn-view"> View</a>
+                <a href="{% url 'stock_edit' item.id %}" class="btn btn-edit"> Edit</a>
+                <a href="{% url 'stock_delete' item.id %}" class="btn btn-delete"> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="11">No stock items available.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<style>
+/* Table styling */
+.stock-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: #f8f9fa;
+    font-size: 0.95rem;
+}
+
+.stock-table th, .stock-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    color: #333;
+}
+
+.stock-table th {
+    background:#013220 ;
+    color: #fff;
+}
+
+.stock-table tr:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+/* Status labels */
+.status.low {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.status.ok {
+    color: green;
+    font-weight: bold;
+}
+
+/* Action buttons container */
+.actions {
+    display: flex;
+    gap: 8px; /* adds breathing space between buttons */
+}
+
+/* Buttons */
+.btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    color: #fff;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-view {
+    background-color: #6c757d; /* grey */
+}
+
+.btn-edit {
+    background-color: #013220; /* dark green */
+}
+
+.btn-delete {
+    background-color: #dc3545; /* red */
+}
+
+.btn-add {
+    display: inline-block;
+    margin-bottom: 12px;
+    background-color: #013220; /* dark green */
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+{% endblock %}

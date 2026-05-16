@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Report{% endblock %}
+
+{% block content %}
+<h2>Stock Report</h2>
+
+<div class="report-cards">
+    <div class="card">
+        <h3>Total Items</h3>
+        <p>{{ total_items }}</p>
+    </div>
+    <div class="card">
+        <h3>Low Stock Items</h3>
+        <p>{{ low_stock_count }}</p>
+    </div>
+    <div class="card">
+        <h3>Total Stock Value</h3>
+        <p>{{ total_value }} UGX</p>
+    </div>
+</div>
+
+<style>
+    .report-cards {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    .report-cards .card {
+        flex: 1;
+        background: var(--secondary);
+        color: var(--primary-bg);
+        padding: 1rem;
+        border-radius: 6px;
+        text-align: center;
+    }
+</style>
+{% endblock %}

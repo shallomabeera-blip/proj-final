@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .card { border: 1px solid #ccc; border-radius: 5px; padding: 15px; margin-top: 20px; }
+  .card h4 { margin-bottom: 10px; }
+  .list { list-style: none; padding: 0; }
+  .list li { padding: 6px; border-bottom: 1px solid #eee; }
+</style>
+
+<div class="card">
+  <h4>Member Details</h4>
+  <p><strong>Name:</strong> {{ member.name }}</p>
+  <p><strong>NIN:</strong> {{ member.nin }}</p>
+  <p><strong>Phone:</strong> {{ member.phone }}</p>
+  <p><strong>Total Deposits:</strong> {{ member.total_deposits }} UGX</p>
+  <p><strong>Total Pickups:</strong> {{ member.total_pickups }} UGX</p>
+  <p><strong>Outstanding Balance:</strong> {{ member.outstanding_balance }} UGX</p>
+
+  <h5>Deposit History</h5>
+  <ul class="list">
+    {% for deposit in member.deposits.all %}
+      <li>{{ deposit.date|date:"Y-m-d" }} — {{ deposit.amount }} UGX</li>
+    {% empty %}
+      <li style="color:#888;">No deposits yet.</li>
+    {% endfor %}
+  </ul>
+
+  <h5>Pickup History</h5>
+  <ul class="list">
+    {% for pickup in member.pickups.all %}
+      <li>{{ pickup.date|date:"Y-m-d" }} — {{ pickup.quantity }} {{ pickup.item }} ({{ pickup.total_value }} UGX)</li>
+    {% empty %}
+      <li style="color:#888;">No pickups yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

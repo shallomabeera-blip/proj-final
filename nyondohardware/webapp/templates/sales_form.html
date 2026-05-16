@@ -1,0 +1,117 @@
+{% extends "base.html" %} 
+
+{% block title %}Record Sale{% endblock %}
+
+ {% block content %}
+ 
+<div class="form-container">
+  <h2>🛒 Record Sale</h2>
+  <form method="post" class="sale-form">
+    {% csrf_token %} {{ form.non_field_errors }}
+
+    <!-- Customer Section -->
+    <div class="form-section">
+      <h3>Customer Information</h3>
+      <div class="form-group">
+        {{ form.sale_type.label_tag }} {{ form.sale_type }} {{
+        form.sale_type.errors }}
+      </div>
+      <div class="form-group">
+        {{ form.customer_name.label_tag }} {{ form.customer_name }} {{
+        form.customer_name.errors }}
+      </div>
+      <div class="form-group">
+        {{ form.member_nin.label_tag }} {{ form.member_nin }} {{
+        form.member_nin.errors }}
+      </div>
+    </div>
+
+    <!-- Product Section -->
+    <div class="form-section">
+      <h3>Product Information</h3>
+      <div class="form-group">
+        {{ form.item.label_tag }} {{ form.item }} {{ form.item.errors }}
+      </div>
+      <div class="form-group">
+        {{ form.quantity.label_tag }} {{ form.quantity }} {{
+        form.quantity.errors }}
+      </div>
+    </div>
+
+    <!-- Delivery Section -->
+    <div class="form-section">
+      <h3>Delivery Information</h3>
+      <div class="form-group">
+        {{ form.distance.label_tag }} {{ form.distance }} {{
+        form.distance.errors }}
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save">
+        💾 Save & Issue Receipt
+      </button>
+      <a href="{% url 'sales_list' %}" class="btn btn-back">⬅ Back</a>
+    </div>
+  </form>
+</div>
+
+<style>
+  .form-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: auto;
+  }
+  .form-section {
+    margin-bottom: 20px;
+  }
+  .form-section h3 {
+    margin-bottom: 10px;
+    color: #007bff;
+    font-size: 1.1rem;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #0a1f44;
+  }
+  .sale-form input,
+  .sale-form select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    padding: 10px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: #fff;
+    cursor: pointer;
+  }
+  .btn-save {
+    background: #28a745;
+  }
+  .btn-back {
+    background: #6c757d;
+  }
+  .btn:hover {
+    opacity: 0.85;
+  }
+</style>
+{% endblock %}
